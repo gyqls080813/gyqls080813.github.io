@@ -358,6 +358,13 @@
   --list-indent-bullet: 1.15em;
   --list-bullet-w: 0.7em;
   --table-cell-min: 6.5em;
+  /* 순서도 — 질문 칸의 너비, 답 칸의 가장 좁은 너비와 넓은 너비, 가지 글의 가장 넓은 너비 */
+  --chart-ask-w: 12em;
+  --chart-result-min: 9em;
+  --chart-result-max: 19em;
+  --chart-when-max: 9em;
+  /* 끌어서 보는 큰 순서도의 캔버스 높이 — 화면의 대부분을 쓰되, 위아래로 글을 넘길 자리는 남긴다 */
+  --chart-map-h: clamp(360px, 68dvh, 720px);
   --play-icon-h: 0.36em;
   --play-icon-w: 0.6em;
   /* 형광펜이 글자 아래쪽 몇 %부터 칠하나 */

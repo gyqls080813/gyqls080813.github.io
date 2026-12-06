@@ -732,6 +732,8 @@ export const fullGraphNodes: GraphNodeData[] = [
   },
   { id: "css-s13", label: "13장 · 글꼴과 텍스트", kind: "theory", x: 1835, y: 840 },
   { id: "css-s14", label: "14장 · 중첩 · 레이어 · 스코프", kind: "theory", x: 1835, y: 880 },
+  /* 열네 장을 이 블로그의 CSS에 대어 본 순서도 — 배운 것과 찾아보는 것 사이에 선다 */
+  { id: "css-flow", label: "블로그 CSS 순서도", kind: "theory", x: 1835, y: 910 },
   /* CSS 참고서 셋 — 선택자, 속성, 값과 단위를 찾아보는 쪽 */
   { id: "css-sels", label: "선택자 참고서", kind: "theory", x: 1835, y: 940, hub: true },
   { id: "css-sel-basic", label: "기본 선택자와 목록", kind: "theory", x: 1835, y: 980 },
@@ -1533,6 +1535,7 @@ export const theoryClusters = [
       "css-s12",
       "css-s13",
       "css-s14",
+      "css-flow",
       "css-sels",
       "css-props",
       "css-vals",

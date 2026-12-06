@@ -7,6 +7,8 @@ import CodeBlock from "./CodeBlock";
 import CodePreview from "./CodePreview";
 import DataTable from "./DataTable";
 import ExternalLink from "./ExternalLink";
+import FlowChart from "./FlowChart";
+import FlowMapSlot from "./FlowMapSlot";
 import KeyPoints from "./KeyPoints";
 import LiveLab from "./LiveLab";
 import Quiz from "./Quiz";
@@ -23,14 +25,23 @@ export type SheetBlockData = Pick<TheoryBlock, "label" | "body"> &
   Partial<
     Pick<
       TheoryBlock,
-      "tables" | "code" | "codeLang" | "preview" | "quiz" | "terms" | "notes" | "lab"
+      | "flow"
+      | "flowMap"
+      | "tables"
+      | "code"
+      | "codeLang"
+      | "preview"
+      | "quiz"
+      | "terms"
+      | "notes"
+      | "lab"
     >
   >;
 
 export type SheetSectionData = { heading: string; blocks: SheetBlockData[] };
 
 /**
- * 한 블록 — 문단, 확인 질문, 낱말 풀이, 참고(위), 표, 코드와 결과, 직접 해 보기, 참고(아래) 순서.
+ * 한 블록 — 문단, 순서도(작은 것, 큰 것), 확인 질문, 낱말 풀이, 참고(위), 표, 코드와 결과, 직접 해 보기, 참고(아래) 순서.
  *
  * 이론·생각·TIL·사전이 이 하나를 쓴다. 갈래마다 따로 두었을 때는 이론만 참고와
  * 표를 그리고 생각은 빠뜨려, 생각 시트에 적어 둔 참고가 화면에 나오지 않았다.
@@ -53,6 +64,10 @@ export function SheetBlock({
       <TextBlock label={block.label} accent={accent} lab={Boolean(block.lab)}>
         {block.body}
       </TextBlock>
+      {/* 순서도 — 본문이 말한 갈림길을 바로 아래에 그림으로 */}
+      {block.flow && <FlowChart flow={block.flow} />}
+      {/* 큰 순서도 — 끌어서 옮기고 확대하는 캔버스. 캔버스 코드는 이 블록이 있는 시트에서만 받는다 */}
+      {block.flowMap && <FlowMapSlot flow={block.flowMap} />}
       {/* 확인 질문 — 본문은 짧은 안내, 질문과 접힌 답이 이어진다 */}
       {block.quiz && block.quiz.length > 0 && <Quiz items={block.quiz} />}
       {block.terms?.map((term) => (

@@ -1,0 +1,168 @@
+/* 큰 순서도 — 표, 코드, 작은 순서도와 같은 판(panel-deep) 위에 캔버스를 얹는다.
+   칸의 생김새는 작은 순서도(FlowChart.module.css)와 같게 맞췄다. 같은 것을 두 군데에 적은 까닭은
+   저쪽 규칙이 목록 안에서의 자리(flex, 좁은 폭 조건)와 묶여 있어 캔버스에 그대로 쓰면 어긋나서다. */
+.figure {
+  margin: 0 0 var(--space-6);
+}
+
+.caption {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--muted);
+}
+
+/* 쓰는 법 한 줄 — 캔버스 아래 */
+.hint {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+  color: var(--faint);
+}
+
+/* 캔버스가 들어설 자리. 높이를 먼저 잡아 두어, 늦게 받는 동안에도 아래 글이 밀리지 않는다 */
+.frame {
+  height: var(--chart-map-h);
+  border: var(--border-thin) solid var(--divider);
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  overflow: hidden;
+}
+
+/* React Flow의 색을 이 블로그의 토큰으로 바꾼다. 선, 단추, 작은 지도가 이 이름들을 읽는다 */
+.canvas {
+  width: 100%;
+  height: 100%;
+  --xy-edge-stroke: var(--kind-line);
+  --xy-edge-stroke-width: var(--border-medium);
+  --xy-controls-button-background-color: var(--surface-node);
+  --xy-controls-button-background-color-hover: var(--surface-node-hover);
+  --xy-controls-button-color: var(--text-soft);
+  --xy-controls-button-color-hover: var(--text-strong);
+  --xy-controls-button-border-color: var(--border-strong);
+  --xy-controls-box-shadow: var(--shadow-node);
+  --xy-minimap-background-color: var(--bg-elevated);
+  --xy-minimap-mask-background-color: var(--scrim);
+  --xy-attribution-background-color: transparent;
+}
+
+/* 자리를 정하기 전 — 모든 칸이 한 점에 겹쳐 있다 */
+.pending {
+  opacity: 0;
+}
+
+/* 선이 닿는 자리 — 자리만 있고 보이지 않는다 */
+.port {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 둥근 칸 — 출발점과 표지 */
+.pill {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-medium) solid var(--kind-line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-node);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  white-space: nowrap;
+  color: var(--kind-text);
+}
+
+/* 질문 칸 — 양 끝이 뾰족한 마름모. 바깥 겹이 테두리 색, 안쪽 겹이 바탕이다.
+   선이 닿는 자리(.port)는 깎이지 않게 한 겹 바깥(.askWrap)에 둔다 */
+.askWrap {
+  width: var(--chart-ask-w);
+}
+
+.ask {
+  padding: var(--border-medium);
+  background: var(--kind-line);
+  clip-path: polygon(
+    var(--space-3) 0,
+    calc(100% - var(--space-3)) 0,
+    100% 50%,
+    calc(100% - var(--space-3)) 100%,
+    var(--space-3) 100%,
+    0 50%
+  );
+}
+
+.askInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-10);
+  padding: var(--space-1-5) var(--space-5);
+  background: var(--surface-node);
+  clip-path: polygon(
+    var(--space-3) 0,
+    calc(100% - var(--space-3)) 0,
+    100% 50%,
+    calc(100% - var(--space-3)) 100%,
+    var(--space-3) 100%,
+    0 50%
+  );
+  font-size: var(--fs-ui-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  text-align: center;
+  color: var(--text-strong);
+}
+
+/* 답 칸 — 쓸 값은 코드 글꼴로, 그 아래에 블로그에서 쓴 자리를 작게 */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  width: max-content;
+  max-width: var(--chart-result-max);
+  padding: var(--space-1-5) var(--space-2-5);
+  border: var(--border-thin) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-node);
+}
+
+.css {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  line-height: var(--lh-code);
+  color: var(--kind-text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  font-size: var(--fs-ui-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  color: var(--text-strong);
+}
+
+.note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+  color: var(--muted);
+}
+
+/* 선 위의 답 — 판과 같은 바탕을 깔아 선을 가린다 */
+.edgeLabel {
+  position: absolute;
+  max-width: var(--chart-when-max);
+  padding: 0 var(--space-1-5);
+  background: var(--panel-deep);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* 폰에서는 작은 지도가 캔버스를 너무 가린다 */
+@media (max-width: 600px) {
+  .miniMap {
+    display: none;
+  }
+}

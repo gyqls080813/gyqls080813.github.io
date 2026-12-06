@@ -72,9 +72,55 @@ export type TheoryTable = {
  */
 export type TheoryQuiz = { q: string; a: string };
 
+/**
+ * 순서도의 가지 하나 — 질문에 이렇게 답하면 이것을 쓴다.
+ * 답 칸은 css(코드 글꼴)나 text(말) 가운데 하나이고, 그 답에서 한 번 더 물을 것이 있으면 then에 둔다.
+ */
+export type TheoryFlowBranch = {
+  /** 가지 위에 적는 답 — "예", "세로로". 비우면 선만 긋는다 */
+  when?: string;
+  /** 그 답에 쓰는 CSS. \n으로 나누면 여러 줄 */
+  css?: string;
+  /** 코드가 아닌 답 — "기본값 그대로" */
+  text?: string;
+  /** 답 칸 아래 작은 글 — 블로그에서 몇 곳, 어떤 자리 */
+  note?: string;
+  /** 이 답에서 이어 묻는 질문들 — 그 답을 골랐을 때만 들어서는 곁가지 흐름 */
+  then?: TheoryFlowStep[];
+};
+
+/** 순서도의 질문 하나 — 마름모로 그리고, 오른쪽으로 가지를 뻗는다 */
+export type TheoryFlowStep = {
+  /** 이 질문 앞에 세우는 둥근 칸 — 긴 흐름에서 여기부터 무엇을 묻는지 알리는 표지 */
+  stage?: string;
+  ask: string;
+  branches: TheoryFlowBranch[];
+  /** 다음 질문으로 내려가는 답 — 없으면 답과 상관없이 다음 질문도 묻는다 */
+  down?: string;
+};
+
+/**
+ * 순서도 — 질문을 위에서 아래로 차례로 묻고, 답마다 오른쪽에 쓸 값을 둔다.
+ * 표는 값을 늘어놓지만 순서도는 '무엇을 먼저 물어야 하는지'를 보여 준다.
+ */
+export type TheoryFlow = {
+  /** 순서도 위의 짧은 제목 */
+  caption?: string;
+  /** 맨 위 둥근 칸 — 어디서 출발하나 */
+  start?: string;
+  steps: TheoryFlowStep[];
+};
+
 export type TheoryBlock = {
   label: string;
   body: string;
+  /** 본문 바로 다음에 그린다 — 본문이 말한 갈림길을 그림으로 */
+  flow?: TheoryFlow;
+  /**
+   * 끌어서 옮기고 확대하는 큰 순서도 — 가지 끝에서 다시 긴 흐름이 뻗는, 한 화면에 안 담기는 것.
+   * flow는 글처럼 위에서 아래로 읽고, flowMap은 지도처럼 돌아다니며 본다.
+   */
+  flowMap?: TheoryFlow;
   /** 본문·참고 다음, 코드 앞에 그린다 */
   tables?: TheoryTable[];
   code?: string;
@@ -147,6 +193,7 @@ import { htmlTheories } from "./html";
 import { htmlTagTheories } from "./htmlTags";
 import { cssTheories } from "./css";
 import { cssRefTheories } from "./cssRef";
+import { cssFlowTheories } from "./cssFlow";
 import { bundleTheories } from "./bundle";
 import { metaTheories } from "./meta";
 
@@ -166,6 +213,7 @@ export const theories: Theory[] = [
   ...htmlTagTheories,
   ...cssTheories,
   ...cssRefTheories,
+  ...cssFlowTheories,
   ...bundleTheories,
   ...metaTheories,
 ];

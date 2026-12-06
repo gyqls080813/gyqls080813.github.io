@@ -256,6 +256,27 @@ describe("배우는 장치", () => {
     expect(wrong).toEqual([]);
   });
 
+  it("순서도의 질문마다 가지가 있고, 가지마다 답이 있다 — 빈 가지는 선만 그려져 끊긴 것처럼 보인다", () => {
+    type Step = NonNullable<ReturnType<typeof blocksOf>[number]["flow"]>["steps"][number];
+    const holes = (step: Step, at: string): string[] => [
+      ...(step.branches.length === 0 ? [`${at}: "${step.ask}"에 가지가 없다`] : []),
+      ...step.branches.flatMap((branch) => [
+        ...(branch.css || branch.text || branch.then
+          ? []
+          : [`${at}: "${step.ask}"의 "${branch.when ?? ""}" 가지에 답이 없다`]),
+        ...(branch.then ?? []).flatMap((next) => holes(next, at)),
+      ]),
+    ];
+    const wrong = theories.flatMap((theory) =>
+      blocksOf(theory).flatMap((block) =>
+        [...(block.flow?.steps ?? []), ...(block.flowMap?.steps ?? [])].flatMap((step) =>
+          holes(step, `${theory.id}: ${block.label}`),
+        ),
+      ),
+    );
+    expect(wrong).toEqual([]);
+  });
+
   it("절에는 블록이 하나 이상 있다", () => {
     const empty = theories.flatMap((theory) =>
       (theory.sections ?? [])
